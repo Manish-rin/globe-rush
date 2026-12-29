@@ -1,0 +1,14 @@
+# Raw unpatched GIS source files (re-downloadable via naturalearth/datameet)
+data-src/
+
+# Generated archives & build artifacts
+dist/
+globe-rush-gamemonetize.zip
+*.zip
+
+# Local tooling / OS junk
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

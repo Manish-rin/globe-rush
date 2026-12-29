@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f2947" />
+  <meta name="description" content="Globe Rush is a fast, colorful world map arcade game with Pin Drop, Border Snap jigsaws, Border Link path puzzles, Survival Rush, Daily Challenges, and daily per-mode leaderboards." />
+  <meta property="og:title" content="Globe Rush: World Map Arcade" />
+  <meta property="og:description" content="Tap, snap, and connect the world across 4 addictive map modes with daily rankings!" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23f59e0b'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%231d4ed8'/%3E%3Cpath d='M32 10L36.5 27.5L54 32L36.5 36.5L32 54L27.5 36.5L10 32L27.5 27.5L32 10Z' fill='%23fffbeb'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <title>Globe Rush: World Map Arcade</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+
+  <!-- GameMonetize HTML5 SDK Integration
+       SINGLE PLACE TO UPDATE: replace REPLACE_WITH_YOUR_GAMEMONETIZE_GAME_ID below
+       with your Game ID from https://gamemonetize.com/ developer dashboard, then run:
+         node scripts/package-zip.mjs
+       adAdapter.js reads window.SDK_OPTIONS.gameId automatically. -->
+  <script type="text/javascript">
+    window.SDK_OPTIONS = {
+      gameId: "pt2n9jk68z0ksvwsvfhwtsecgzmhmojy",
+      onEvent: function (event) {
+        if (!event || !event.name) return;
+        switch (event.name) {
+          case "SDK_READY":
+            window.__GLOBE_RUSH_SDK_READY = true;
+            break;
+          case "SDK_GAME_PAUSE":
+            // Pause game loop & mute all audio immediately while ads play
+            if (typeof window.__GLOBE_RUSH_SDK_EVENT === "function") {
+              window.__GLOBE_RUSH_SDK_EVENT("SDK_GAME_PAUSE");
+            }
+            return;
+          case "SDK_GAME_START":
+            // Resume game loop & restore previous mute preference after ad ends
+            if (typeof window.__GLOBE_RUSH_SDK_EVENT === "function") {
+              window.__GLOBE_RUSH_SDK_EVENT("SDK_GAME_START");
+            }
+            return;
+        }
+        if (typeof window.__GLOBE_RUSH_SDK_EVENT === "function") {
+          window.__GLOBE_RUSH_SDK_EVENT(event.name);
+        }
+      }
+    };
+    if (window.SDK_OPTIONS.gameId && window.SDK_OPTIONS.gameId !== "REPLACE_WITH_YOUR_GAMEMONETIZE_GAME_ID") {
+      (function (a, b, c) {
+        var d = a.getElementsByTagName(b)[0];
+        if (!a.getElementById(c)) {
+          var s = a.createElement(b);
+          s.id = c;
+          s.src = "https://api.gamemonetize.com/sdk.js";
+          d.parentNode.insertBefore(s, d);
+        }
+      })(document, "script", "gamemonetize-sdk");
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <!-- Fullscreen 60fps Canvas World Map -->
+    <div id="map-stage">
+      <canvas id="map-canvas"></canvas>
+    </div>
+
+    <!-- Top Floating HUD -->
+    <header id="hud-top" class="hidden"></header>
+
+    <!-- Bottom Prompt / Action Bar (During active play) -->
+    <div id="hud-prompt" class="hidden"></div>
+
+    <!-- Floating Toast Notifications -->
+    <div id="toast-box" aria-live="polite"></div>
+
+    <!-- Zoom / Camera Controls -->
+    <div id="map-controls">
+      <button id="btn-zoom-in" class="icon-btn" title="Zoom In" aria-label="Zoom In"></button>
+      <button id="btn-zoom-out" class="icon-btn" title="Zoom Out" aria-label="Zoom Out"></button>
+      <button id="btn-zoom-reset" class="icon-btn" title="Reset View" aria-label="Reset View"></button>
+    </div>
+
+    <!-- Home Hub Overlay -->
+    <section id="home-overlay"></section>
+
+    <!-- Sub-Picker / Passport / Summary Modal -->
+    <section id="modal-overlay" class="hidden"></section>
+
+    <!-- Loading Splash -->
+    <div id="loading-overlay">
+      <div class="loader-emblem" id="loader-emblem"></div>
+      <div class="loader-title">GLOBE RUSH</div>
+      <div class="loader-sub">Unfolding Official World Atlas…</div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js?v=6"></script>
+</body>
+</html>

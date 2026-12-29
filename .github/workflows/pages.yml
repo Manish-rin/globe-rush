@@ -1,0 +1,56 @@
+name: Deploy Globe Rush to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Assemble clean playable site
+        run: |
+          mkdir -p pages_dist
+          cp index.html pages_dist/index.html
+          cp -r styles pages_dist/styles
+          cp -r src pages_dist/src
+          cp -r public/data pages_dist/data
+          touch pages_dist/.nojekyll
+          # Keep GitHub Pages ad-free for friends while main stays GameMonetize-ready
+          node -e '
+            const fs = require("fs");
+            let html = fs.readFileSync("pages_dist/index.html", "utf8");
+            html = html.replace(
+              "if (window.SDK_OPTIONS.gameId && window.SDK_OPTIONS.gameId !== \"REPLACE_WITH_YOUR_GAMEMONETIZE_GAME_ID\") {",
+              "if (!location.hostname.endsWith(\"github.io\") && window.SDK_OPTIONS.gameId && window.SDK_OPTIONS.gameId !== \"REPLACE_WITH_YOUR_GAMEMONETIZE_GAME_ID\") {"
+            );
+            fs.writeFileSync("pages_dist/index.html", html);
+          '
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages_dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
