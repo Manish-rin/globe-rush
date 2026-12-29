@@ -23,12 +23,12 @@ A fast, mobile and desktop friendly HTML5 world map arcade game featuring offici
 - **Mouse / Touch:** Click or tap nations, drag jigsaw pieces in Border Snap, drag to pan, scroll or pinch to zoom.
 - **Keyboard Shortcuts:** `M` Mute · `R` Reset View · `H` Hint / Radar · `Esc` Menu.
 
-## Run Locally or Package for GameMonetize
+## Run Locally
 ```bash
 node scripts/package-zip.mjs
 python3 -m http.server 4173 --directory dist
 ```
-`scripts/package-zip.mjs` outputs `globe-rush-gamemonetize.zip` with `index.html` at the ZIP root. See [PUBLISHING.md](./PUBLISHING.md) for GameMonetize submission details.
+`scripts/package-zip.mjs` outputs `globe-rush-gamemonetize.zip` with `index.html` at the ZIP root.
 
 ## Map Data Attribution
 - Base world polygons: [Natural Earth](https://www.naturalearthdata.com/) 1:50m (public domain)
